@@ -1,0 +1,76 @@
+{% extends 'website/base.html' %}
+{% block content %}
+<section class="page-hero center">
+  <div class="container">
+    <span class="eyebrow"><span class="bullet"></span>SCHOOL LINK PRICING</span>
+    <h1>Clear packages for every stage of your school.</h1>
+    <p>Compare Starter, Professional and Enterprise. See monthly or annual prices, then speak to our team about the right fit.</p>
+    <div class="page-hero-actions"><a href="#packages" class="btn btn-primary">Compare packages <span class="arrow">↓</span></a><a href="{% url 'contact' %}" class="btn btn-white">Ask a question</a></div>
+  </div>
+</section>
+
+{% include 'website/public_packages.html' %}
+
+<section class="section sl-pricing-guidance" id="quotations">
+  <div class="container">
+    <div class="sl-pricing-guide-panel reveal">
+      <div>
+        <span class="eyebrow">A GOOD FIT STARTS HERE</span>
+        <h2>We'll help you choose confidently.</h2>
+        <p>We review student numbers, campuses, modules, setup, training and support before confirming your school's subscription. SMS credit usage is managed separately from package access.</p>
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn-primary">Discuss your school <span class="arrow">↗</span></a>
+    </div>
+    {% if plans %}
+    <div class="sl-custom-plan-options reveal">
+      <span class="eyebrow">OTHER SCHOOL OPTIONS</span>
+      {% for plan in plans %}
+      <div class="sl-custom-plan-row"><div><strong>{{ plan.name }}</strong><p>{{ plan.tagline }}</p></div><a href="{% url 'contact' %}?plan={{ plan.slug|urlencode }}">Discuss this plan <span aria-hidden="true">↗</span></a></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">WHAT HAPPENS NEXT</span>
+      <h2 class="section-title">A clear way to get started.</h2>
+      <p class="section-intro">The first step is a conversation, not a commitment.</p>
+    </div>
+    <div class="process-cards">
+      <article class="process-card reveal"><span class="process-index">01 / ENQUIRE</span><h3>Tell us about your school.</h3><p>Share your school type, approximate student numbers and the areas where you need better workflows.</p></article>
+      <article class="process-card reveal"><span class="process-index">02 / REVIEW</span><h3>See a relevant demonstration.</h3><p>Discuss the modules, onboarding responsibilities, access levels and any special technical needs.</p></article>
+      <article class="process-card reveal"><span class="process-index">03 / PROPOSE</span><h3>Receive an agreed scope.</h3><p>Review the quotation, included features, setup approach and support terms before deciding.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+      <h2 class="section-title">Good questions deserve clear answers.</h2>
+      <p class="section-intro">A few things schools often want to know before arranging a demonstration.</p>
+    </div>
+    <div class="faq-list">
+      {% for faq in faqs %}
+      <details class="reveal"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+      {% empty %}
+      <details><summary>How do I request a demonstration?</summary><p>Send an enquiry through the Contact page and tell us about your school.</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta{% if site_photos.cta_pricing %} cta-has-photo{% endif %}">
+  <div class="container">
+    <span class="eyebrow cta-eyebrow">READY TO EXPLORE?</span>
+    <h2>Let's talk about the right fit.</h2>
+    <p>We'll help you understand the School Link Academy modules and the next steps before preparing a quotation.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary">Request a quotation <span class="arrow">→</span></a>
+    <a href="{% url 'features' %}" class="btn btn-ghost">Explore the platform</a>
+  </div>
+{% if site_photos.cta_pricing %}<figure class="cta-photo"><img class="managed-photo fit-{{ site_photos.cta_pricing.fit }} position-{{ site_photos.cta_pricing.position }}" src="{{ site_photos.cta_pricing.image.url }}" alt="{{ site_photos.cta_pricing.alt_text }}" loading="lazy" decoding="async" data-editorial-photo></figure>{% endif %}</section>
+{% endblock %}

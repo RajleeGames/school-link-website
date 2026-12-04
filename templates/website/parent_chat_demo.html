@@ -1,0 +1,53 @@
+{% load static %}
+<section class="section chat-showcase" id="interactive-messages" aria-labelledby="chat-demo-title">
+  <div class="container">
+    <div class="section-topline chat-showcase-heading reveal">
+      <div>
+        <span class="eyebrow">EXPLORE PARENT MESSAGES</span>
+        <h2 id="chat-demo-title">Choose a conversation. See how updates could feel.</h2>
+        <p>Explore how result notices, school announcements and reminders can be organised. Search contacts, switch conversations and try composing a message in the interactive preview.</p>
+      </div>
+      <span class="chat-showcase-label">INTERACTIVE PRODUCT PREVIEW</span>
+    </div>
+
+    <div class="chat-experience reveal" data-chat-demo>
+      <div class="chat-demo-toolbar">
+        <div class="chat-toolbar-brand"><span class="chat-brand-mark"><img src="{% if site_options.school_logo %}{{ site_options.school_logo.url }}{% else %}{% static 'assets/school-link-academy.png' %}{% endif %}" alt="School Link Academy logo"></span><div><strong>School Link Messages</strong><small>Parent communication interface</small></div></div>
+        <span class="chat-demo-pill"><span aria-hidden="true">●</span> Communication preview</span>
+      </div>
+      <div class="chat-workspace">
+        <aside class="chat-sidebar" aria-label="Sample contacts">
+          <div class="chat-sidebar-top"><strong>Conversations</strong><span>04</span></div>
+          <label class="sr-only" for="demo-contact-search">Search demo contacts</label>
+          <div class="chat-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="demo-contact-search" data-chat-search type="search" placeholder="Search parents or groups..." autocomplete="off" maxlength="70"></div>
+          <div class="chat-list-filters" role="group" aria-label="Conversation type">
+            <button type="button" class="is-active" data-chat-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-chat-filter="results" aria-pressed="false">Results</button>
+            <button type="button" data-chat-filter="notices" aria-pressed="false">Notices</button>
+          </div>
+          <div class="chat-contact-list" data-chat-contacts>
+            <button type="button" class="chat-contact is-selected" data-chat-contact="neema" aria-pressed="true"><span class="chat-avatar chat-photo-neema" role="img" aria-label="Illustrative portrait"></span><span class="chat-contact-detail"><strong>Neema M.</strong><small>Term results ready</small></span><span class="chat-contact-time">09:41</span></button>
+            <button type="button" class="chat-contact" data-chat-contact="juma" aria-pressed="false"><span class="chat-avatar chat-photo-juma" role="img" aria-label="Illustrative portrait"></span><span class="chat-contact-detail"><strong>Juma K.</strong><small>Meeting reminder</small></span><span class="chat-contact-time">08:15</span></button>
+            <button type="button" class="chat-contact" data-chat-contact="formtwo" aria-pressed="false"><span class="chat-avatar chat-photo-group" role="img" aria-label="Classroom photograph"></span><span class="chat-contact-detail"><strong>Form Two Parents</strong><small>Exam schedule update</small></span><span class="chat-contact-time">Mon</span></button>
+            <button type="button" class="chat-contact" data-chat-contact="amina" aria-pressed="false"><span class="chat-avatar chat-photo-amina" role="img" aria-label="Illustrative portrait"></span><span class="chat-contact-detail"><strong>Amina S.</strong><small>Attendance update</small></span><span class="chat-contact-time">Fri</span></button>
+          </div>
+          <p class="chat-no-results" data-chat-empty hidden>No matching contacts. Try another name.</p>
+        </aside>
+        <div class="chat-conversation" aria-label="Sample conversation">
+          <div class="chat-conversation-head"><span class="chat-avatar chat-photo-neema" data-chat-active-avatar role="img" aria-label="Illustrative portrait"></span><div class="chat-conversation-heading"><strong data-chat-active-name>Neema M.</strong><small data-chat-active-subtitle>Parent / guardian · Example conversation</small></div><span class="chat-header-badge"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v14H8l-4 3V4Z"/><path d="M8 9h8M8 13h5"/></svg> MESSAGES</span></div>
+          <div class="chat-message-area" data-chat-messages role="log" aria-label="Conversation messages" aria-live="polite" aria-relevant="additions text">
+            <span class="chat-day-label">Today · Example</span>
+            <div class="chat-bubble chat-bubble-sent"><p>School Link Academy: Your child's Term 2 results are ready. Please use the authorised school portal to view them securely.</p><small>09:41 ✓✓</small></div>
+            <div class="chat-bubble chat-bubble-received"><p>Thank you. I will check the portal.</p><small>09:43</small></div>
+          </div>
+          <form class="chat-compose" data-chat-compose>
+            <label class="sr-only" for="demo-chat-message">Write a preview message</label>
+            <input id="demo-chat-message" data-chat-input type="text" maxlength="180" autocomplete="off" placeholder="Write a message to preview..." required>
+            <button type="submit" aria-label="Show message in preview">Preview <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </div>
+      <div class="chat-disclaimer"><span class="chat-disclaimer-icon" aria-hidden="true">i</span><p><strong>Preview only.</strong> Contacts, conversations and results shown here are fictional. Typing adds a message on this screen only; nothing is sent by SMS or WhatsApp and no school data is accessed.</p></div>
+    </div>
+  </div>
+</section>

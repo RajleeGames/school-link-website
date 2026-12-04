@@ -1,0 +1,26 @@
+{% extends 'website/base.html' %}
+{% block content %}
+<section class="article-hero">
+  <div class="container article-hero-inner">
+    <a class="text-link article-back" href="{% url 'blog' %}"><span aria-hidden="true">←</span> All insights</a>
+    <div class="article-meta"><span>SCHOOL LINK INSIGHTS</span><span class="meta-divider" aria-hidden="true"></span><time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:'d M Y' }}</time></div>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.excerpt }}</p>
+    <div class="article-byline">Published by <strong>School Link Academy · WorldLink Security Systems</strong></div>
+  </div>
+</section>
+<section class="section article-section">
+  <div class="container">
+    <article class="article-content">
+      <div class="blog-body">{{ post.body|linebreaks }}</div>
+      <div class="article-footer"><span>School Link Academy · Tanzania</span><a class="text-link" href="{% url 'blog' %}">More insights ↗</a></div>
+    </article>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container article-next reveal">
+    <div><span class="eyebrow">EXPLORE THE PLATFORM</span><h2>Want to see the ideas in action?</h2><p>Talk to WorldLink about a guided School Link Academy demonstration for your school.</p></div>
+    <a class="btn btn-primary" href="{% url 'contact' %}">Request a walkthrough <span class="arrow">→</span></a>
+  </div>
+</section>
+{% endblock %}

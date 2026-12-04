@@ -1,0 +1,16 @@
+<section class="cookie-panel" data-cookie-panel aria-labelledby="cookie-title" hidden>
+  <div class="cookie-copy">
+    <h2 id="cookie-title">Your privacy choices</h2>
+    <p>We use necessary cookies for security and forms. Optional storage remembers your preferences. We do not use advertising trackers. <a href="{% url 'privacy' %}#privacy-cookies">Learn more</a></p>
+  </div>
+  <div class="cookie-options" data-cookie-options hidden>
+    <label class="cookie-option"><span><strong>Necessary</strong><small>Security, forms and the current visit.</small></span><input type="checkbox" checked disabled aria-label="Necessary"></label>
+    <label class="cookie-option"><span><strong>Preferences</strong><small>Remember your language and billing view for future visits.</small></span><input type="checkbox" data-cookie-preferences></label>
+    <button type="button" class="cookie-button cookie-save" data-cookie-choice="custom">Save choices</button>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-button" data-cookie-choice="necessary">Necessary only</button>
+    <button type="button" class="cookie-button" data-cookie-custom aria-expanded="false">Customize</button>
+    <button type="button" class="cookie-button" data-cookie-choice="all">Accept all</button>
+  </div>
+</section>

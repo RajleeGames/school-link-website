@@ -1,0 +1,49 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.env.*
+!.env.example
+staticfiles/
+.pytest_cache/
+# Local runtime data and secrets (never commit)
+media/
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.zip
+.idea/
+.vscode/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Databases
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated and private files
+media/
+staticfiles/
+backups/
+*.zip
+*.log
+
+# Editors
+.vscode/
+.idea/
+

@@ -1,0 +1,38 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+<section class="page-hero parent-hero">
+  <div class="container picture-insight picture-insight-hero">
+    <div class="picture-insight-copy reveal">
+      <span class="eyebrow">SCHOOL-TO-HOME COMMUNICATION</span>
+      <h1>Stay close to every school day.</h1>
+      <p>Help parents receive timely announcements and understand where to find their children's information. Explore sample conversations, WhatsApp-style results notices and bulk SMS reminders.</p>
+      <div class="page-hero-actions"><a href="#interactive-messages" class="btn btn-primary">Try the message demo <span class="arrow">↓</span></a><a href="{% url 'contact' %}" class="btn btn-white">Discuss messaging setup</a></div>
+      <span class="parent-hero-caption">Approved providers and guardian permissions are required for real delivery.</span>
+    </div>
+    {% if site_photos.parent_mobile %}<figure class="picture-insight-image reveal"><img data-editorial-photo class="managed-photo fit-{{ site_photos.parent_mobile.fit }} position-{{ site_photos.parent_mobile.position }}" src="{{ site_photos.parent_mobile.image.url }}" alt="{{ site_photos.parent_mobile.alt_text }}" loading="lazy" decoding="async"><figcaption>Good communication starts with clear, trusted information. <span class="photo-credit">Illustrative photograph.</span></figcaption></figure>{% endif %}
+  </div>
+</section>
+
+{% include 'website/parent_chat_demo.html' %}
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head center reveal"><span class="eyebrow">THREE USEFUL WORKFLOWS</span><h2 class="section-title">Messages with a clear purpose.</h2><p class="section-intro">Every message should help the parent understand what happened and what to do next.</p></div>
+    <div class="process-cards">
+      <article class="process-card reveal"><span class="process-index">01 / RESULTS</span><h3>Private result alerts.</h3><p>Notify a verified guardian when results are ready. Keep private marks inside the school's authorised viewing process.</p></article>
+      <article class="process-card reveal"><span class="process-index">02 / ANNOUNCEMENTS</span><h3>Bulk notices without confusion.</h3><p>Prepare a notice for an approved class or parent group, check recipients and message details before sending.</p></article>
+      <article class="process-card reveal"><span class="process-index">03 / FOLLOW-UP</span><h3>Friendly reminders.</h3><p>Discuss attendance, important dates and school meetings with parents in a clear, respectful way.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container picture-insight picture-insight-reverse">
+    {% if site_photos.parent_team %}<figure class="picture-insight-image reveal"><img data-editorial-photo class="managed-photo fit-{{ site_photos.parent_team.fit }} position-{{ site_photos.parent_team.position }}" src="{{ site_photos.parent_team.image.url }}" alt="{{ site_photos.parent_team.alt_text }}" loading="lazy" decoding="async"><figcaption>School staff stay in control of messages and approved contacts. <span class="photo-credit">Illustrative photograph.</span></figcaption></figure>{% endif %}
+    <div class="picture-insight-copy reveal"><span class="eyebrow">BEFORE MESSAGES GO OUT</span><h2>Privacy matters as much as speed.</h2><p>The school decides which guardians can receive student information, what message templates say and when an announcement is appropriate.</p><ul class="simple-checks"><li>Verify parent and guardian contact details</li><li>Choose approved SMS or WhatsApp delivery services</li><li>Review sending charges and message templates</li><li>Keep student results behind authorised access</li></ul><p class="quiet-note">This marketing website demonstrates the concept. It does not connect to WhatsApp or send real SMS.</p><a class="btn btn-primary" href="{% url 'contact' %}">Plan parent communications <span class="arrow">↗</span></a></div>
+  </div>
+</section>
+
+<section class="cta{% if site_photos.cta_parent_communication %} cta-has-photo{% endif %}"><div class="container"><span class="eyebrow cta-eyebrow">LET'S KEEP FAMILIES INFORMED</span><h2>Tell us how your school communicates today.</h2><p>We'll explore how to organise parent contacts, school notices and private result alerts around your needs.</p><a href="{% url 'contact' %}" class="btn btn-primary">Request a walkthrough <span class="arrow">→</span></a></div>{% if site_photos.cta_parent_communication %}<figure class="cta-photo"><img class="managed-photo fit-{{ site_photos.cta_parent_communication.fit }} position-{{ site_photos.cta_parent_communication.position }}" src="{{ site_photos.cta_parent_communication.image.url }}" alt="{{ site_photos.cta_parent_communication.alt_text }}" loading="lazy" decoding="async" data-editorial-photo></figure>{% endif %}</section>
+{% endblock %}

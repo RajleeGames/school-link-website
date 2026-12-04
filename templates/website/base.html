@@ -1,0 +1,113 @@
+{% load static site_display %}
+<!doctype html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>{{ page_title|default:'School Link Academy — School Management' }}</title>
+  <meta name="description" content="{{ page_description|default:'A modern school management system developed by WorldLink Security Systems.' }}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="{{ og_type|default:'website' }}">
+  <meta property="og:site_name" content="School Link Academy">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'assets/social-preview.svg' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <link rel="icon" href="{% static 'assets/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=schoollink-ui24-1">
+  <script src="{% static 'js/translations.js' %}?v=schoollink-ui24" defer></script>
+  {% if schema_json %}<script type="application/ld+json">{{ schema_json|safe }}</script>{% endif %}
+  <script src="{% static 'js/app.js' %}?v=schoollink-ui24" defer></script>
+</head>
+<body data-page="{{ active_page|default:'page' }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="utility-bar"><div class="container utility-inner"><span><span class="utility-dot" aria-hidden="true"></span>Built for schools across Tanzania</span><div><a href="tel:{{ site_options.phone_primary|default:'+255780850748' }}">Call: {{ site_options.phone_primary|default:'+255780850748'|phone_display }}</a><span aria-hidden="true">/</span><a href="tel:{{ site_options.phone_secondary|default:'+255761989473' }}">{{ site_options.phone_secondary|default:'+255761989473'|phone_display }}</a><a href="mailto:{{ site_options.contact_email|default:'info@worldlinksecurity.co.tz' }}">Email our team</a></div></div></div>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="{% url 'home' %}" class="brand" aria-label="School Link Academy homepage">
+      <span class="brand-mark brand-crest">{% if site_options.school_logo %}<img src="{{ site_options.school_logo.url }}" alt="" width="52" height="52">{% else %}<img src="{% static 'assets/school-link-academy.png' %}" alt="" width="52" height="52">{% endif %}</span>
+      <span class="brand-word"><strong>School Link <span>Academy</span></strong><small>School technology for Tanzania</small></span>
+    </a>
+    <nav class="site-nav" id="primary-navigation" data-navigation aria-label="Main navigation">
+      <a href="{% url 'home' %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <details class="nav-dropdown" {% if active_page == 'features' or active_page == 'how_it_works' or active_page == 'parent_communication' %}data-active="true"{% endif %}>
+        <summary>Platform <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="dropdown-menu">
+          <a href="{% url 'features' %}">All features</a>
+          <a href="{% url 'parent_communication' %}">Parent communication</a>
+          <a href="{% url 'how_it_works' %}">How it works</a>
+        </div>
+      </details>
+      <details class="nav-dropdown" {% if active_page == 'solutions' %}data-active="true"{% endif %}>
+        <summary>Solutions <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="dropdown-menu">
+          <a href="{% url 'solutions' %}#primary">Primary schools</a>
+          <a href="{% url 'solutions' %}#secondary">Secondary schools</a>
+          <a href="{% url 'solutions' %}#campuses">Multi-campus schools</a>
+        </div>
+      </details>
+      <a href="{% url 'pricing' %}" {% if active_page == 'pricing' %}class="active" aria-current="page"{% endif %}>Pricing</a>
+      <a href="{% url 'blog' %}" {% if active_page == 'blog' %}class="active" aria-current="page"{% endif %}>Insights</a>
+      <details class="nav-dropdown" {% if active_page == 'about' or active_page == 'contact' %}data-active="true"{% endif %}>
+        <summary>Company <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="dropdown-menu">
+          <a href="{% url 'about' %}">About School Link</a>
+          <a href="{% url 'contact' %}">Contact the team</a>
+          <a href="{% url 'security' %}">Security &amp; data protection</a>
+        </div>
+      </details>
+      <div class="mobile-portal-links" aria-label="School portal actions">
+        {% if site_options.portal_url %}<a href="{{ site_options.portal_url }}" rel="noopener noreferrer">School login</a>{% else %}<a href="#portal-dialog" data-portal-link>School login</a>{% endif %}
+        <a href="{% url 'register_school' %}" {% if active_page == 'register_school' %}aria-current="page"{% endif %}>Register school <span aria-hidden="true">↗</span></a>
+      </div>
+      <form class="mobile-search" action="{% url 'site_search' %}" role="search" method="get"><label class="sr-only" for="mobile-search">Search the website</label><input id="mobile-search" name="q" type="search" placeholder="Search School Link..." maxlength="80"><button type="submit" aria-label="Search">→</button></form>
+    </nav>
+    <div class="nav-actions">
+      <form class="header-search" action="{% url 'site_search' %}" method="get" role="search"><label class="sr-only" for="header-search">Search the website</label><input id="header-search" name="q" type="search" placeholder="Search..." minlength="2" maxlength="80" value="{{ query|default:'' }}"><button type="submit" aria-label="Search the website"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button></form>
+      <div class="language-picker" role="group" aria-label="Website language">
+        <button type="button" data-language="en" title="English" aria-label="Switch to English" aria-pressed="true"><img src="{% static 'assets/flag-uk.svg' %}" width="22" height="15" alt="" aria-hidden="true"></button>
+        <button type="button" data-language="sw" title="Kiswahili" aria-label="Badili kwenda Kiswahili" aria-pressed="false"><img src="{% static 'assets/flag-tanzania.svg' %}" width="22" height="15" alt="" aria-hidden="true"></button>
+      </div>
+      <details class="school-portal-menu" data-school-portal-menu>
+        <summary class="btn btn-white">School portal <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="school-portal-options">
+          {% if site_options.portal_url %}<a href="{{ site_options.portal_url }}" rel="noopener noreferrer">School login</a>{% else %}<a href="#portal-dialog" data-portal-link>School login</a>{% endif %}
+          <a href="{% url 'register_school' %}" {% if active_page == 'register_school' %}aria-current="page"{% endif %}>Register school <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <button type="button" class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation" data-menu-toggle><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+<main id="main">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-block"><div class="brand"><span class="brand-mark brand-crest">{% if site_options.school_logo %}<img src="{{ site_options.school_logo.url }}" alt="" width="52" height="52">{% else %}<img src="{% static 'assets/school-link-academy.png' %}" alt="" width="52" height="52">{% endif %}</span><span class="brand-word"><strong>School Link <span>Academy</span></strong><small>School technology for Tanzania</small></span></div>
+        <p class="footer-desc">School Link Academy brings academics, school fees, student records and parent communication together in one secure school workspace.</p>
+        <a class="footer-register-link" href="{% url 'register_school' %}">Register your school <span aria-hidden="true">↗</span></a>
+        </div>
+      <div class="footer-col"><h4>Platform</h4><a href="{% url 'features' %}">All features</a><a href="{% url 'parent_communication' %}">Parent communication</a><a href="{% url 'solutions' %}">School solutions</a><a href="{% url 'how_it_works' %}">How it works</a><a href="{% url 'pricing' %}">Pricing</a><a href="{% url 'security' %}">Security &amp; privacy</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="{% url 'about' %}">About School Link</a><a href="{% url 'blog' %}">News and insights</a><a href="{% url 'contact' %}">Request a demo</a><a href="{% url 'site_search' %}">Search the site</a><a href="{% url 'security' %}">Data protection</a></div>
+      <div class="footer-col"><h4>Get in touch</h4><a class="footer-contact-link" href="tel:{{ site_options.phone_primary|default:'+255780850748' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 4 1 1 4-2 2c1.5 3 4 5.5 7 7l2-2 4 1 1 4c-2 2-4 3-7 2C9 20 4 15 2 9 1 6 3 4 5 3Z"/></svg>{{ site_options.phone_primary|default:'+255780850748'|phone_display }}</a><a class="footer-contact-link" href="tel:{{ site_options.phone_secondary|default:'+255761989473' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 4 1 1 4-2 2c1.5 3 4 5.5 7 7l2-2 4 1 1 4c-2 2-4 3-7 2C9 20 4 15 2 9 1 6 3 4 5 3Z"/></svg>{{ site_options.phone_secondary|default:'+255761989473'|phone_display }}</a><a class="footer-contact-link" href="mailto:{{ site_options.contact_email|default:'info@worldlinksecurity.co.tz' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>{{ site_options.contact_email|default:'info@worldlinksecurity.co.tz' }}</a><span class="footer-location">Tanzania · East Africa</span>{% include 'website/footer_social.html' %}</div>
+    </div>
+    <div class="footer-bottom"><span>© {% now "Y" %} School Link Academy. All rights reserved.</span><div class="footer-bottom-right"><a class="footer-developer" href="https://worldlinksecurity.co.tz/" target="_blank" rel="noopener noreferrer">{% if site_options.developer_logo %}<img class="uploaded-worldlink" src="{{ site_options.developer_logo.url }}" alt="WorldLink Security Systems logo">{% else %}<img src="{% static 'assets/worldlink-blue.png' %}" alt="WorldLink Security Systems logo">{% endif %}<span>Powered by<br><strong>WORLDLINK SECURITY SYSTEMS</strong></span></a><span class="footer-legal-links"><a href="{% url 'privacy' %}">Privacy Policy</a><a href="{% url 'terms' %}">Terms &amp; Conditions</a><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></span></div></div>
+  </div>
+</footer>
+<button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">↑</button>
+
+<dialog id="portal-dialog" class="portal-dialog">
+  <h2>Your school portal</h2>
+  <p>Your school's portal link will be available after onboarding. The public website and school-management application are separate for security and maintainability.</p>
+  <div class="dialog-actions"><a href="{% url 'contact' %}" class="btn btn-primary">Contact WorldLink</a><button class="btn btn-white" type="button" data-close-dialog>Close</button></div>
+</dialog>
+{% include 'website/cookie_consent.html' %}
+</body></html>

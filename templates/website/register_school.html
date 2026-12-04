@@ -1,0 +1,31 @@
+{% extends 'website/base.html' %}
+{% block content %}
+<section class="sl-registration-hero">
+  <div class="container sl-registration-hero-inner">
+    <div><span class="eyebrow"><span class="bullet"></span> SCHOOL LINK ACADEMY / JOIN THE PLATFORM</span><h1>Bring your school on board.</h1><p>Apply for your school's private workspace. After WorldLink reviews the application, your administrator will set up their account using a verified mobile number.</p></div>
+    <div class="sl-registration-stages" aria-label="Registration steps"><span><b>01</b> Apply</span><i></i><span><b>02</b> WorldLink review</span><i></i><span><b>03</b> Verify phone &amp; activate</span></div>
+  </div>
+</section>
+<section class="section sl-registration-section"><div class="container sl-registration-layout">
+  <form method="post" class="contact-form sl-registration-form" action="{% url 'register_school' %}">
+    {% csrf_token %}{{ form.website }}
+    <div class="form-heading"><span class="process-index">SCHOOL APPLICATION</span><h2>Register your school</h2><p>Fields marked * are required. No username or password is needed to apply.</p></div>
+    {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="sl-registration-divider"><span>01</span> School information</div>
+    <div class="field"><label for="{{ form.school_name.id_for_label }}">{{ form.school_name.label }} *</label>{{ form.school_name }}{{ form.school_name.errors }}</div>
+    <div class="field-grid"><div class="field"><label for="{{ form.short_name.id_for_label }}">{{ form.short_name.label }}</label>{{ form.short_name }}{{ form.short_name.errors }}</div><div class="field"><label for="{{ form.registration_number.id_for_label }}">{{ form.registration_number.label }} (if available)</label>{{ form.registration_number }}{{ form.registration_number.errors }}</div></div>
+    <div class="field-grid"><div class="field"><label for="{{ form.school_type.id_for_label }}">{{ form.school_type.label }} *</label>{{ form.school_type }}{{ form.school_type.errors }}</div><div class="field"><label for="{{ form.school_mode.id_for_label }}">{{ form.school_mode.label }} *</label>{{ form.school_mode }}{{ form.school_mode.errors }}</div></div>
+    <div class="field-grid"><div class="field"><label for="{{ form.region.id_for_label }}">Region *</label>{{ form.region }}{{ form.region.errors }}</div><div class="field"><label for="{{ form.district.id_for_label }}">District / Municipality *</label>{{ form.district }}{{ form.district.errors }}</div></div>
+    <div class="field-grid"><div class="field"><label for="{{ form.school_email.id_for_label }}">{{ form.school_email.label }} *</label>{{ form.school_email }}{{ form.school_email.errors }}</div><div class="field"><label for="{{ form.estimated_students.id_for_label }}">Approximate number of students</label>{{ form.estimated_students }}{{ form.estimated_students.errors }}</div></div>
+    <div class="field"><label for="{{ form.preferred_plan.id_for_label }}">Preferred plan</label>{{ form.preferred_plan }}{{ form.preferred_plan.errors }}<small>We'll confirm suitable pricing with you. No payment is collected here.</small></div>
+    <div class="sl-registration-divider"><span>02</span> Applicant and future administrator</div>
+    <div class="field-grid"><div class="field"><label for="{{ form.contact_name.id_for_label }}">{{ form.contact_name.label }} *</label>{{ form.contact_name }}{{ form.contact_name.errors }}</div><div class="field"><label for="{{ form.applicant_role.id_for_label }}">{{ form.applicant_role.label }} *</label>{{ form.applicant_role }}{{ form.applicant_role.errors }}</div></div>
+    <div class="field-grid"><div class="field"><label for="{{ form.contact_email.id_for_label }}">{{ form.contact_email.label }} *</label>{{ form.contact_email }}{{ form.contact_email.errors }}</div><div class="field"><label for="{{ form.contact_phone.id_for_label }}">{{ form.contact_phone.label }} *</label>{{ form.contact_phone }}{{ form.contact_phone.errors }}<small>Use the mobile number of the person who will be the school's first administrator.</small></div></div>
+    <div class="sl-registration-phone-note" role="note"><span class="sl-registration-phone-icon" aria-hidden="true">✓</span><div><strong>Phone number login, protected by SMS verification</strong><p>No username is required. After school approval, the administrator sets a password and verifies this mobile number using a one-time SMS code in School Link. This public form does not send verification codes or activate accounts.</p></div></div>
+    <div class="sl-registration-consent"><label for="{{ form.consent.id_for_label }}">{{ form.consent }} <span>{{ form.consent.label }} I agree to be contacted about this application. *</span></label>{{ form.consent.errors }}</div>
+    <button class="btn btn-primary sl-registration-submit" type="submit">Submit application for review <span class="arrow">→</span></button>
+    <p class="form-privacy">We only request school and applicant details at this stage. Please do not submit pupil records or sensitive student information. Read our <a href="{% url 'privacy' %}">Privacy Policy</a>.</p>
+  </form>
+  <aside class="sl-registration-sidebar"><div class="sl-registration-info-card"><span class="eyebrow">YOUR NEXT STEPS</span><h3>What happens after you apply?</h3><ol><li><strong>We receive your application.</strong><p>Your request reaches the WorldLink onboarding queue.</p></li><li><strong>Our team verifies your school.</strong><p>We may call the school or request registration evidence before approval.</p></li><li><strong>Set up your verified login.</strong><p>After approval, the first administrator receives a private invitation, creates a password and completes mobile-number verification with School Link.</p></li></ol></div><div class="sl-registration-help"><h3>Need assistance?</h3><p>Prefer to talk before registering?</p><a href="{% url 'contact' %}">Contact the School Link team →</a></div></aside>
+</div></section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'website/base.html' %}
+{% block content %}
+<section class="section sl-registration-success"><div class="container"><div class="sl-registration-success-card"><span class="sl-registration-success-mark">✓</span><span class="eyebrow">APPLICATION RECEIVED</span><h1>Thank you. Your school is in review.</h1><p>WorldLink will review your school information before granting access. Watch your email and mobile number for our response. Once approved, the administrator will be guided through password setup and mobile-number verification.</p><div class="sl-registration-success-next"><span>01 &nbsp; School review</span><span>02 &nbsp; Approval decision</span><span>03 &nbsp; Private invitation &amp; phone verification</span></div><a class="btn btn-primary" href="{% url 'home' %}">Return to homepage <span class="arrow">→</span></a><a class="btn btn-white" href="{% url 'contact' %}">Contact our team</a></div></div></section>
+{% endblock %}

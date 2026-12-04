@@ -1,0 +1,64 @@
+<section class="sl-public-pricing" id="packages" data-plan-pricing data-selected-cycle="monthly" aria-labelledby="public-packages-title">
+  <div class="container">
+    <div class="sl-public-pricing-head reveal">
+      <div class="sl-public-pricing-intro">
+        <span class="eyebrow"><span class="bullet"></span>FIND YOUR SCHOOL'S FIT</span>
+        <h2 id="public-packages-title">Simple plans. Room to grow.</h2>
+        <p>Start with the essentials or bring more of your school together. Choose a billing period to compare the guide prices.</p>
+      </div>
+      <div class="sl-pricing-cycle-wrap">
+        <div class="sl-pricing-cycle" role="group" aria-label="Choose billing period">
+          <button type="button" class="is-active" data-plan-cycle="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-plan-cycle="annual" aria-pressed="false">Annual <span class="sl-pricing-savings-pill">2 months saved</span></button>
+        </div>
+        <span class="sl-pricing-cycle-caption">Pay yearly for a lower total on fixed-price plans.</span>
+      </div>
+    </div>
+
+    <div class="sl-public-plan-grid">
+      {% for plan in public_packages %}
+      <article class="sl-public-plan {% if plan.is_featured %}sl-public-plan-featured{% endif %} reveal">
+        {% if plan.is_featured %}<div class="sl-public-plan-highlight">POPULAR CHOICE</div>{% endif %}
+        <div class="sl-public-plan-heading">
+          <h3>{{ plan.name }}</h3>
+          <p>{{ plan.tagline }}</p>
+        </div>
+        <div class="sl-public-plan-price" aria-live="polite">
+          {% if plan.has_fixed_price %}
+            <div class="sl-cycle-price" data-cycle="monthly">
+              <strong><small>TZS</small> {{ plan.monthly_display }}</strong>
+              <span>/ month</span>
+            </div>
+            <div class="sl-cycle-price" data-cycle="annual">
+              {% if plan.annual_price %}
+                <strong><small>TZS</small> {{ plan.annual_display }}</strong>
+                <span>/ year</span>
+                {% if plan.annual_saving_display %}<span class="sl-public-plan-saving">Save TZS {{ plan.annual_saving_display }} per year</span>{% endif %}
+              {% else %}
+                <strong class="sl-price-quote">Request annual pricing</strong>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="sl-cycle-price sl-cycle-price-quote"><strong class="sl-price-quote">Custom quote</strong><span>For your school</span></div>
+          {% endif %}
+        </div>
+        <a class="sl-public-plan-action {% if plan.is_featured %}sl-public-plan-action-primary{% endif %}"
+           href="{% url 'contact' %}?plan={{ plan.slug|urlencode }}">
+          {% if plan.has_fixed_price %}Choose {{ plan.name }}{% else %}Talk to our team{% endif %}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <div class="sl-public-plan-benefits">
+          <span>WHAT'S INCLUDED</span>
+          <ul>
+            {% for benefit in plan.benefits %}<li>{{ benefit }}</li>{% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="sl-public-pricing-foot">
+      <p>Prices in Tanzanian shillings. Package availability, onboarding and any SMS usage charges are confirmed before subscription.</p>
+      <a href="{% url 'pricing' %}">View pricing details <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

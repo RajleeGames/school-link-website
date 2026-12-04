@@ -1,0 +1,51 @@
+{% load static %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker"><span></span>{{ site_options.hero_badge|default:"MADE FOR TANZANIA'S SCHOOLS" }}</div>
+      <h1>More time for <em>teaching.</em><br>Less time managing.</h1>
+      <p class="lead">Meet School Link Academy — a modern school management system developed by <strong>WorldLink Security Systems</strong> to bring school operations, learning records and families into one connected experience.</p>
+      <div class="hero-actions"><a href="{% url 'register_school' %}" class="btn btn-primary">Register your school <span class="arrow">→</span></a><a href="{% url 'contact' %}" class="btn btn-white">Book a demo <span class="arrow">→</span></a></div>
+      <div class="hero-trust"><span><i class="tick">✓</i> School-focused workflows</span><span><i class="tick">✓</i> Designed for Tanzania</span><span><i class="tick">✓</i> WorldLink technology</span></div>
+    </div>
+    <div class="hero-scene" role="group" aria-label="School Link Academy real administrator dashboard on laptop, with illustrated parent and report views">
+      <div class="hero-glow"></div>
+      <div class="laptop"><div class="laptop-screen">
+        <img class="laptop-live-preview" src="{% static 'assets/school-link-live-dashboard.png' %}" alt="Real School Link Academy administrator dashboard with school summary cards and financial charts" width="1918" height="900" fetchpriority="high">
+      </div><div class="laptop-base"></div></div>
+      <div class="phone parent-device" aria-label="Illustrative parent portal preview">
+        <span class="phone-notch" aria-hidden="true"></span>
+        <div class="phone-inner phone-parent-preview">
+          <div class="parent-device-header">
+            <img src="{% if site_options.school_logo %}{{ site_options.school_logo.url }}{% else %}{% static 'assets/school-link-academy.png' %}{% endif %}" alt="">
+            <div><span>School Link Academy</span><small>Parent portal</small></div>
+          </div>
+          <div class="parent-device-intro"><strong>Welcome back</strong><small>Student overview</small></div>
+          <div class="parent-device-summary">
+            <small>Attendance</small><div><strong>96%</strong><span>✓</span></div>
+            <div class="parent-device-progress" aria-hidden="true"><span></span></div>
+            <small>Sample attendance</small>
+          </div>
+          <div class="phone-parent-links">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v5h4M9 12h6M9 16h6"/></svg><span>Results</span><i aria-hidden="true">›</i></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v6m8-6v6M4 11h16m-12 4 3 3 5-5"/></svg><span>Attendance</span><i aria-hidden="true">›</i></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>School fees</span><i aria-hidden="true">›</i></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v12H9l-5 4zM8 9h8m-8 4h6"/></svg><span>Messages</span><i aria-hidden="true">›</i></span>
+          </div>
+          <div class="parent-device-bottom"><span>School Link Academy</span><div class="phone-foot"></div></div>
+        </div>
+      </div>
+      <div class="report school-report-preview">
+        <div class="school-report-heading"><img src="{% if site_options.school_logo %}{{ site_options.school_logo.url }}{% else %}{% static 'assets/school-link-academy.png' %}{% endif %}" alt=""><div><i>SCHOOL LINK ACADEMY</i><strong>Academic report</strong><small>Term 1 · Sample</small></div></div>
+        <div class="school-report-label">STUDENT PROGRESS</div>
+        <div class="school-report-row"><span>English</span><b>86</b><em>A</em></div>
+        <div class="school-report-row"><span>Mathematics</span><b>78</b><em>B+</em></div>
+        <div class="school-report-row"><span>Science</span><b>89</b><em>A</em></div>
+        <div class="school-report-average"><span><small>AVERAGE</small><strong>84%</strong></span><b>Very good</b></div>
+        <div class="school-report-footer"><small>Illustrative report</small><img class="report-logo" src="{% if site_options.school_logo %}{{ site_options.school_logo.url }}{% else %}{% static 'assets/school-link-academy.png' %}{% endif %}" alt="School Link Academy logo"></div>
+      </div>
+      <div class="float-note"><i>✓</i><div><strong>Connected workflows</strong><small>School, staff and family views</small></div></div>
+      <span class="mock-caption">Real application screenshot · Illustrated parent and report views</span>
+    </div>
+  </div>
+</section>

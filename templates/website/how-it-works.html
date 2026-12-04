@@ -1,0 +1,73 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+<section class="page-hero center">
+  <div class="container">
+    <span class="eyebrow"><span class="bullet"></span>HOW SCHOOL LINK WORKS</span>
+    <h1>A practical path from first conversation to daily use.</h1>
+    <p>Good software starts with understanding the school. Here is how a School Link Academy discussion can progress from discovery and setup to confident everyday work.</p>
+    <div class="page-hero-actions"><a href="#onboarding" class="btn btn-primary">See the process <span class="arrow">↓</span></a><a href="{% url 'contact' %}" class="btn btn-white">Plan a walkthrough</a></div>
+  </div>
+</section>
+
+<section class="section section-soft"><div class="container picture-insight picture-insight-reverse">{% if site_photos.onboarding_team %}<figure class="picture-insight-image reveal"><img data-editorial-photo class="managed-photo fit-{{ site_photos.onboarding_team.fit }} position-{{ site_photos.onboarding_team.position }}" src="{{ site_photos.onboarding_team.image.url }}" alt="{{ site_photos.onboarding_team.alt_text }}" loading="lazy" decoding="async"><figcaption>Start with the people and records already in your school. <span class="photo-credit">Illustrative photograph.</span></figcaption></figure>{% endif %}<div class="picture-insight-copy reveal"><span class="eyebrow">THE FIRST CONVERSATION</span><h2>Let's understand your school before setup.</h2><p>Tell us how classes are organised, where records are kept today and which tasks cause delays. This helps make the demonstration relevant to your staff rather than a list of screens.</p><a class="btn btn-primary" href="{% url 'contact' %}">Discuss your school <span class="arrow">↗</span></a></div></div></section>
+
+<section class="section" id="onboarding">
+  <div class="container onboarding-layout">
+    <div class="onboarding-intro reveal">
+      <span class="eyebrow">A THOUGHTFUL ROLLOUT</span>
+      <h2>Clear steps for a confident start.</h2>
+      <p>Onboarding is scoped with each school. We focus on learning the way your team works, preparing reliable records and helping the right people use the system.</p>
+      <div class="onboarding-note"><strong>No one-size-fits-all timeline.</strong><p>Schedule, migration, modules and training are agreed during your proposal discussion.</p></div>
+      <a class="text-link" href="{% url 'contact' %}">Talk through your rollout ↗</a>
+    </div>
+    <ol class="onboarding-steps">
+      <li class="onboarding-step reveal"><span class="onboarding-number">01</span><div><span class="process-index">DISCOVERY</span><h3>Understand the school</h3><p>Discuss pupil numbers, school levels, campuses, current record-keeping and the biggest administrative challenges.</p></div></li>
+      <li class="onboarding-step reveal"><span class="onboarding-number">02</span><div><span class="process-index">SCOPE</span><h3>Choose relevant workflows</h3><p>Review modules, staff access, reporting requirements, onboarding support and any special integrations that require assessment.</p></div></li>
+      <li class="onboarding-step reveal"><span class="onboarding-number">03</span><div><span class="process-index">PREPARATION</span><h3>Configure school records</h3><p>Prepare academic structure, user roles and approved student or staff information. Check data quality before moving records.</p></div></li>
+      <li class="onboarding-step reveal"><span class="onboarding-number">04</span><div><span class="process-index">INTRODUCTION</span><h3>Guide the team</h3><p>Walk authorised users through their tasks, from attendance and marks entry to finance and day-to-day reports.</p></div></li>
+      <li class="onboarding-step reveal"><span class="onboarding-number">05</span><div><span class="process-index">EVERYDAY USE</span><h3>Review and improve</h3><p>Use feedback to clarify procedures, review reports and agree on next steps under the school's support arrangement.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FROM ENTRY TO INSIGHT</span>
+      <h2 class="section-title">Information should move with the school day.</h2>
+      <p class="section-intro">Here is a simple illustration of how a single school activity can become useful information for different roles.</p>
+    </div>
+    <div class="workflow-board reveal" aria-label="Example of connected school records">
+      <div class="workflow-card"><span class="workflow-label">CLASSROOM</span><strong>Attendance recorded</strong><p>A teacher updates the daily register.</p></div>
+      <div class="workflow-arrow" aria-hidden="true">→</div>
+      <div class="workflow-card"><span class="workflow-label">SCHOOL OFFICE</span><strong>Record available</strong><p>Approved staff review attendance information.</p></div>
+      <div class="workflow-arrow" aria-hidden="true">→</div>
+      <div class="workflow-card"><span class="workflow-label">REPORTING</span><strong>Progress reviewed</strong><p>School leaders use the information in context.</p></div>
+    </div>
+    <p class="feature-disclaimer">Illustrative workflow only. Actual screens and access rights depend on the school's configuration.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container guardrail-layout">
+    <div class="reveal"><span class="eyebrow">BEFORE YOU BEGIN</span><h2>Preparation makes the difference.</h2><p>A small amount of planning makes demos more useful and reduces surprises during onboarding.</p></div>
+    <ul class="guardrail-list reveal">
+      <li><strong>Nominate a school contact</strong><span>Choose the person coordinating decisions and feedback.</span></li>
+      <li><strong>List the essential records</strong><span>Identify the information that needs to be prepared or checked.</span></li>
+      <li><strong>Agree on access rules</strong><span>Decide which staff should see and change sensitive records.</span></li>
+      <li><strong>Discuss training</strong><span>Plan how users will learn the workflows relevant to them.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta{% if site_photos.cta_how_it_works %} cta-has-photo{% endif %}">
+  <div class="container">
+    <span class="eyebrow cta-eyebrow">YOUR SCHOOL, YOUR NEXT STEP</span>
+    <h2>Let's plan a useful first demo.</h2>
+    <p>Tell us about your school and which tasks you want to improve. We will help you identify a sensible starting point.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary">Book a walkthrough <span class="arrow">→</span></a>
+    <a href="{% url 'pricing' %}" class="btn btn-ghost">How quotations work</a>
+  </div>
+{% if site_photos.cta_how_it_works %}<figure class="cta-photo"><img class="managed-photo fit-{{ site_photos.cta_how_it_works.fit }} position-{{ site_photos.cta_how_it_works.position }}" src="{{ site_photos.cta_how_it_works.image.url }}" alt="{{ site_photos.cta_how_it_works.alt_text }}" loading="lazy" decoding="async" data-editorial-photo></figure>{% endif %}</section>
+{% endblock %}

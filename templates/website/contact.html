@@ -1,0 +1,79 @@
+{% extends 'website/base.html' %}
+{% load static site_display %}
+{% block content %}
+<section class="contact-banner">
+  <div class="container contact-banner-inner">
+    <div><span class="eyebrow"><span class="bullet"></span>CONTACT SCHOOL LINK ACADEMY</span>
+    <h1>Let's make school management easier.</h1>
+    <p>Have a question about exams, fees, parent messages or getting started? Tell us about your school and we'll help you explore the next step.</p></div>
+    {% if site_photos.contact_team %}<figure class="contact-banner-photo"><img data-editorial-photo class="managed-photo fit-{{ site_photos.contact_team.fit }} position-{{ site_photos.contact_team.position }}" src="{{ site_photos.contact_team.image.url }}" alt="{{ site_photos.contact_team.alt_text }}" loading="lazy" decoding="async"><figcaption>Let's work through your school's needs together. <span class="photo-credit">Illustrative photograph.</span></figcaption></figure>{% endif %}
+  </div>
+</section>
+
+<section class="section contact-section">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">HERE TO HELP YOUR SCHOOL</span>
+      <h2>Let's talk.</h2>
+      <p>Whether you're opening a school, moving away from spreadsheets or upgrading an existing system, we'd love to understand what you need.</p>
+      <div class="contact-method">
+        <span class="iconbox" aria-hidden="true">✉</span>
+        <div><strong>Email our team</strong><a href="mailto:{{ site_options.contact_email|default:'info@worldlinksecurity.co.tz' }}">{{ site_options.contact_email|default:'info@worldlinksecurity.co.tz' }}</a></div>
+      </div>
+      <div class="contact-method">
+        <span class="iconbox" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 3 4 1 1 4-2 2c1.5 3 4 5.5 7 7l2-2 4 1 1 4c-2 2-4 3-7 2C9 20 4 15 2 9 1 6 3 4 5 3Z"/></svg></span>
+        <div><strong>Call the WorldLink team</strong><a href="tel:{{ site_options.phone_primary|default:'+255780850748' }}">{{ site_options.phone_primary|default:'+255780850748'|phone_display }}</a><a href="tel:{{ site_options.phone_secondary|default:'+255761989473' }}">{{ site_options.phone_secondary|default:'+255761989473'|phone_display }}</a></div>
+      </div>
+      <div class="contact-method">
+        <span class="worldlink-contact-mark" aria-hidden="true">{% if site_options.developer_logo %}<img src="{{ site_options.developer_logo.url }}" alt="">{% else %}<img src="{% static 'assets/worldlink-blue.png' %}" alt="">{% endif %}</span>
+        <div><strong>Developed by WorldLink Security Systems</strong><a href="https://worldlinksecurity.co.tz/" target="_blank" rel="noopener noreferrer">Visit worldlinksecurity.co.tz ↗</a></div>
+      </div>
+      <div class="contact-support-note"><strong>Looking for parent communication?</strong><p>Ask about results delivered through WhatsApp, bulk SMS to parents, attendance alerts and fee reminders. We'll discuss sender setup, consent and available options with you.</p></div>
+      <div class="contact-notes">
+        <strong>Helpful details to share:</strong>
+        <ul class="simple-checks">
+          <li>School name, location and student count</li>
+          <li>The areas you'd like to improve first</li>
+          <li>Questions about pricing or parent messaging</li>
+        </ul>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" action="{% url 'contact' %}" method="post">
+      {% csrf_token %}
+      <div class="form-heading"><span class="process-index">TELL US ABOUT YOUR SCHOOL</span><h3>Request a free conversation</h3><p>We'll review your enquiry and discuss the features, a demonstration and a suitable quotation.</p></div>
+      {% if messages %}{% for message in messages %}<div class="form-alert {% if message.tags == 'success' %}success{% endif %}" role="status">{{ message }}</div>{% endfor %}{% endif %}
+      {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {{ form.website }}
+      <div class="field-grid">
+        <div class="field"><label for="id_full_name">Full name <span class="required-mark">*</span></label>{{ form.full_name }}{{ form.full_name.errors }}</div>
+        <div class="field"><label for="id_school_name">School / organisation <span class="required-mark">*</span></label>{{ form.school_name }}{{ form.school_name.errors }}</div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label for="id_email">Email address <span class="required-mark">*</span></label>{{ form.email }}{{ form.email.errors }}</div>
+        <div class="field"><label for="id_phone">Phone number</label>{{ form.phone }}{{ form.phone.errors }}</div>
+      </div>
+      <div class="field"><label for="id_inquiry_type">What would you like to discuss?</label>{{ form.inquiry_type }}{{ form.inquiry_type.errors }}</div>
+      <div class="field"><label for="id_message">Tell us a little about your school</label>{{ form.message }}{{ form.message.errors }}</div>
+      <button class="btn btn-primary" type="submit">Send enquiry <span class="arrow">→</span></button>
+      <p class="form-hint">For school enquiries only. Please do not include student marks, private phone numbers or confidential learner records.</p>
+      <p class="form-privacy">We use the details you submit to respond to your request. Read our <a href="{% url 'privacy' %}">Privacy Policy</a> and <a href="{% url 'terms' %}">Terms &amp; Conditions</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">AFTER YOU CONTACT US</span>
+      <h2 class="section-title">What happens after you send?</h2>
+      <p class="section-intro">We keep the conversation clear and practical from the first message.</p>
+    </div>
+    <div class="process-cards">
+      <article class="process-card reveal"><span class="process-index">01 / REVIEW</span><h3>We read your request.</h3><p>The team reviews your school details and the areas you want to explore.</p></article>
+      <article class="process-card reveal"><span class="process-index">02 / DISCUSS</span><h3>We clarify the requirements.</h3><p>We can discuss relevant modules, product scope and questions about setup.</p></article>
+      <article class="process-card reveal"><span class="process-index">03 / NEXT STEP</span><h3>We agree on a way forward.</h3><p>Depending on your needs, the next step could be a walkthrough or a quotation.</p></article>
+    </div>
+  </div>
+</section>
+{% endblock %}

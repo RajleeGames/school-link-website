@@ -1,0 +1,20 @@
+{% load static %}
+<section class="section school-stories" id="school-life">
+  <div class="container">
+    <div class="section-topline story-section-title reveal">
+      <div><span class="eyebrow">MADE FOR THE SCHOOL DAY</span><h2>Thoughtful tools for real people.</h2><p>Schools are more than records on a screen. From the office to the family home, information helps people make the next decision.</p></div>
+      <span class="section-aside">Classrooms · Offices · Families</span>
+    </div>
+    <div class="story-grid">
+      <article class="story-card reveal">
+        {% if site_photos.home_school_office %}<div class="story-image"><img data-editorial-photo class="managed-photo fit-{{ site_photos.home_school_office.fit }} position-{{ site_photos.home_school_office.position }}" src="{{ site_photos.home_school_office.image.url }}" alt="{{ site_photos.home_school_office.alt_text }}" loading="lazy" decoding="async"><span>01 / SCHOOL TEAMS</span></div>{% endif %}
+        <div class="story-copy"><h3>Give the school office a clearer picture.</h3><p>Attendance, student records, fee information and academic progress belong in one organised workflow. Less searching means more time to support learners and teachers.</p><a class="text-link" href="{% url 'features' %}">See how records connect ↗</a></div>
+      </article>
+      <article class="story-card reveal">
+        {% if site_photos.home_family %}<div class="story-image"><img data-editorial-photo class="managed-photo fit-{{ site_photos.home_family.fit }} position-{{ site_photos.home_family.position }}" src="{{ site_photos.home_family.image.url }}" alt="{{ site_photos.home_family.alt_text }}" loading="lazy" decoding="async"><span>02 / FAMILIES</span></div>{% endif %}
+        <div class="story-copy"><h3>Keep families part of the journey.</h3><p>Help parents follow school announcements and access authorised results. Discuss WhatsApp updates and bulk SMS as part of a responsible communication setup.</p><a class="text-link" href="{% url 'parent_communication' %}">Explore parent messages ↗</a></div>
+      </article>
+    </div>
+    {% if site_photos.home_school_office or site_photos.home_family %}<p class="photo-credit">Illustrative images; not School Link customer endorsements.</p>{% endif %}
+  </div>
+</section>

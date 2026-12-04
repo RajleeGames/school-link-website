@@ -1,0 +1,68 @@
+{
+  "home-security": {
+    "url": "https://www.pexels.com/photo/crop-black-colleagues-browsing-laptop-5301751/",
+    "download": "https://images.pexels.com/photos/5301751/pexels-photo-5301751.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Colleagues working together on a laptop",
+    "license": "https://www.pexels.com/license/"
+  },
+  "home-school-office": {
+    "url": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-5945814/",
+    "download": "https://images.pexels.com/photos/5945814/pexels-photo-5945814.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Colleagues meeting around a laptop",
+    "license": "https://www.pexels.com/license/"
+  },
+  "home-family": {
+    "url": "https://www.pexels.com/photo/black-family-in-stylish-outfits-with-daughter-watching-smartphone-4837097/",
+    "download": "https://images.pexels.com/photos/4837097/pexels-photo-4837097.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Family looking at a smartphone",
+    "license": "https://www.pexels.com/license/"
+  },
+  "parent-mobile": {
+    "url": "https://www.pexels.com/photo/black-father-talking-to-daughter-using-smartphone-7114082/",
+    "download": "https://images.pexels.com/photos/7114082/pexels-photo-7114082.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Father and daughter using a smartphone",
+    "license": "https://www.pexels.com/license/"
+  },
+  "parent-team": {
+    "url": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-5946209/",
+    "download": "https://images.pexels.com/photos/5946209/pexels-photo-5946209.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Colleagues discussing work around a laptop",
+    "license": "https://www.pexels.com/license/"
+  },
+  "contact-team": {
+    "url": "https://www.pexels.com/photo/people-having-a-meeting-at-the-office-8134104/",
+    "download": "https://images.pexels.com/photos/8134104/pexels-photo-8134104.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Professionals in a meeting",
+    "license": "https://www.pexels.com/license/"
+  },
+  "features-team": {
+    "url": "https://www.pexels.com/photo/colleagues-in-a-meeting-looking-at-the-laptop-5256689/",
+    "download": "https://images.pexels.com/photos/5256689/pexels-photo-5256689.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Colleagues working around a laptop",
+    "license": "https://www.pexels.com/license/"
+  },
+  "about-team": {
+    "url": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-8117473/",
+    "download": "https://images.pexels.com/photos/8117473/pexels-photo-8117473.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Colleagues discussing work and documents",
+    "license": "https://www.pexels.com/license/"
+  },
+  "solutions-family": {
+    "url": "https://www.pexels.com/photo/a-woman-using-a-smartphone-5244046/",
+    "download": "https://images.pexels.com/photos/5244046/pexels-photo-5244046.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Woman using a phone and laptop",
+    "license": "https://www.pexels.com/license/"
+  },
+  "onboarding-team": {
+    "url": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7652176/",
+    "download": "https://images.pexels.com/photos/7652176/pexels-photo-7652176.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "People planning around a laptop",
+    "license": "https://www.pexels.com/license/"
+  },
+  "home-classroom": {
+    "url": "https://www.pexels.com/photo/children-sitting-inside-a-room-6059407/",
+    "download": "https://images.pexels.com/photos/6059407/pexels-photo-6059407.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    "description": "Children in a Tanzanian classroom",
+    "license": "https://www.pexels.com/license/"
+  }
+}

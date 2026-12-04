@@ -1,0 +1,44 @@
+{% load static %}
+<section class="section role-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="bullet"></span> DESIGNED FOR PEOPLE</span>
+      <h2 class="section-title">One system. Different perspectives.</h2>
+      <p class="section-intro">A school runs on the work of many people. School Link gives each role a relevant view of the information they need.</p>
+    </div>
+    <div class="role-box reveal">
+      <div class="role-content" data-role-panel>
+        <div class="role-tabs" role="tablist" aria-label="Choose a school role">
+          <button type="button" role="tab" class="is-active" aria-selected="true" data-role="leaders">School leaders</button>
+          <button type="button" role="tab" aria-selected="false" data-role="teachers">Teachers</button>
+          <button type="button" role="tab" aria-selected="false" data-role="parents">Parents</button>
+        </div>
+        <span class="eyebrow" data-role-kicker>FOR SCHOOL LEADERS</span>
+        <h3 data-role-title>The whole school, in perspective.</h3>
+        <p data-role-description>Get a clear view of admissions, academic activities, fees and the decisions that keep your school moving.</p>
+        <div class="role-pills" data-role-pills><span>School overview</span><span>Financial reports</span><span>Staff activity</span></div>
+        <a class="role-more" href="{% url 'features' %}">Explore role-based features <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="role-preview">
+        <div class="product-window" aria-label="Illustration of the school operations workspace">
+          <div class="product-titlebar"><div class="product-titlebar-brand"><span class="product-icon"><img src="{% if site_options.school_logo %}{{ site_options.school_logo.url }}{% else %}{% static 'assets/school-link-academy.png' %}{% endif %}" alt=""></span><span>School Link <b>Academy</b></span></div><span class="product-titlebar-label">WORKSPACE OVERVIEW</span></div>
+          <div class="product-main">
+            <div class="product-head"><div><small data-role-preview-kicker>SCHOOL MANAGEMENT</small><h4 data-role-preview-title>School overview</h4></div><span class="product-user-dot" title="Role-based workspace"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 9 4v6c0 5-3 8-9 10-6-2-9-5-9-10V6l9-4Z"/><path d="m8 12 3 3 5-6"/></svg></span></div>
+            <div class="product-metrics" data-role-metrics>
+              <div class="product-metric"><span class="product-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></svg></span><strong>Student register</strong><small>Admissions and records</small></div>
+              <div class="product-metric"><span class="product-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h8a4 4 0 0 1 4 4v12H8a4 4 0 0 0-4 0V5Zm16 0h-8a4 4 0 0 0-4 4"/></svg></span><strong>Academics</strong><small>Classes and reports</small></div>
+              <div class="product-metric"><span class="product-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 5h6"/></svg></span><strong>School finance</strong><small>Invoices and receipts</small></div>
+            </div>
+            <div class="product-activity"><div class="product-activity-title"><strong data-role-list-title>School workflows</strong><span>MODULES</span></div>
+              <div class="product-activity-row"><span class="product-activity-number">01</span><div><b data-role-task-one>Enrolment and class lists</b><small data-role-task-one-detail>Keep student information together</small></div><span class="product-action-badge" data-role-status-one>ORGANISE</span></div>
+              <div class="product-activity-row"><span class="product-activity-number">02</span><div><b data-role-task-two>Academic reports</b><small data-role-task-two-detail>Review term performance</small></div><span class="product-action-badge" data-role-status-two>REVIEW</span></div>
+              <div class="product-activity-row"><span class="product-activity-number">03</span><div><b data-role-task-three>Parent communication</b><small data-role-task-three-detail>Plan school updates</small></div><span class="product-action-badge" data-role-status-three>PREPARE</span></div>
+            </div>
+            <div class="product-window-bottom"><span class="status-dot"></span> Interface preview — no live school records</div>
+          </div>
+        </div>
+        <div class="product-preview-caption">A calmer view of each school day.</div>
+      </div>
+    </div>
+  </div>
+</section>
